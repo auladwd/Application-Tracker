@@ -133,9 +133,17 @@ export function DocumentsClient({
           }
         />
       ) : (
-        <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
-          {documents.map((doc) => (
-            <Card key={doc._id}>
+        <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2 lg:grid-cols-3">
+          {documents.map((doc) => {
+            const bar =
+              doc.type === "Resume"
+                ? "from-indigo-500 to-violet-500"
+                : doc.type === "Cover Letter"
+                  ? "from-teal-500 to-emerald-500"
+                  : "from-amber-500 to-orange-500";
+            return (
+            <Card key={doc._id} className="overflow-hidden hover:-translate-y-0.5 hover:shadow-md">
+              <div className={`h-1 w-full bg-gradient-to-r ${bar}`} />
               <CardContent className="p-4 space-y-2.5">
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
@@ -208,7 +216,8 @@ export function DocumentsClient({
                 </div>
               </CardContent>
             </Card>
-          ))}
+            );
+          })}
         </div>
       )}
 

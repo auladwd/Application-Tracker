@@ -175,12 +175,12 @@ export function ApplicationDetailClient({
           </Button>
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <h2 className="text-xl font-semibold tracking-tight">
+              <h2 className="bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 dark:from-indigo-400 dark:via-violet-400 dark:to-fuchsia-400 bg-clip-text text-xl font-bold tracking-tight text-transparent">
                 {application.jobTitle}
               </h2>
               <StatusBadge status={application.status} />
             </div>
-            <p className="text-xs text-muted-foreground">
+            <p className="text-xs font-medium text-muted-foreground">
               {application.companyName} · {application.location || application.workMode}
             </p>
           </div>

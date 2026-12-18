@@ -127,14 +127,14 @@ export function CalendarClient({
               <ChevronRight className="h-4 w-4" />
             </Button>
           </div>
-          <div className="flex rounded-lg border border-border bg-surface p-0.5">
+          <div className="flex rounded-xl border border-border bg-surface p-1 shadow-xs">
             <button
               type="button"
               onClick={() => setViewMode("month")}
-              className={`rounded-md px-2.5 py-1 text-xs font-medium cursor-pointer ${
+              className={`rounded-lg px-3 py-1 text-xs font-semibold transition-all cursor-pointer ${
                 viewMode === "month"
-                  ? "bg-primary text-white"
-                  : "text-muted-foreground"
+                  ? "bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-xs"
+                  : "text-muted-foreground hover:text-foreground"
               }`}
             >
               Month
@@ -142,10 +142,10 @@ export function CalendarClient({
             <button
               type="button"
               onClick={() => setViewMode("agenda")}
-              className={`rounded-md px-2.5 py-1 text-xs font-medium cursor-pointer ${
+              className={`rounded-lg px-3 py-1 text-xs font-semibold transition-all cursor-pointer ${
                 viewMode === "agenda"
-                  ? "bg-primary text-white"
-                  : "text-muted-foreground"
+                  ? "bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-xs"
+                  : "text-muted-foreground hover:text-foreground"
               }`}
             >
               Agenda

@@ -74,23 +74,30 @@ function DraggableCard({
     ? { transform: CSS.Translate.toString(transform) }
     : undefined;
 
+  const priorityClass =
+    app.priority === "High"
+      ? "bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-800"
+      : app.priority === "Medium"
+        ? "bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800"
+        : "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/60 dark:text-sky-300 dark:border-sky-800";
+
   return (
     <div
       ref={setNodeRef}
       style={style}
-      className={`rounded-xl border border-border bg-surface p-3 shadow-xs transition-shadow ${
-        isDragging ? "opacity-60 shadow-md ring-2 ring-primary" : ""
+      className={`group rounded-xl border border-border/80 bg-surface p-3.5 shadow-xs transition-all duration-150 hover:border-primary/40 hover:shadow-md ${
+        isDragging ? "opacity-70 shadow-xl ring-2 ring-primary rotate-1" : ""
       }`}
     >
       <div className="flex items-start justify-between gap-2">
         <Link
           href={`/applications/${app._id}`}
-          className="min-w-0 flex-1 hover:underline"
+          className="min-w-0 flex-1 hover:text-primary transition-colors"
         >
-          <p className="text-sm font-medium text-foreground truncate">
+          <p className="text-sm font-semibold text-foreground truncate">
             {app.jobTitle}
           </p>
-          <p className="text-xs text-muted-foreground truncate">
+          <p className="text-xs font-medium text-muted-foreground truncate">
             {app.companyName}
           </p>
         </Link>
@@ -99,7 +106,7 @@ function DraggableCard({
           {...listeners}
           {...attributes}
           aria-label="Drag application"
-          className="p-1 text-muted-foreground hover:text-foreground cursor-grab active:cursor-grabbing"
+          className="rounded-md p-1 text-muted-foreground hover:bg-muted hover:text-foreground cursor-grab active:cursor-grabbing"
         >
           <GripVertical className="h-4 w-4" />
         </button>
@@ -107,20 +114,20 @@ function DraggableCard({
 
       <div className="mt-2.5 flex flex-wrap items-center justify-between gap-1.5">
         <StatusBadge status={app.status} />
-        <span className="text-[11px] font-medium text-muted-foreground">
+        <span className={`rounded-md border px-1.5 py-0.5 text-[10px] font-semibold ${priorityClass}`}>
           {app.priority}
         </span>
       </div>
 
-      <div className="mt-2 flex items-center justify-between text-[11px] text-muted-foreground">
+      <div className="mt-2.5 flex items-center justify-between border-t border-border/60 pt-2 text-[11px] text-muted-foreground">
         <span className="inline-flex items-center gap-1">
-          <Calendar className="h-3 w-3" />
+          <Calendar className="h-3 w-3 text-primary/70" />
           {formatDateInTz(app.appliedAt || app.createdAt, timezone, dateFormat)}
         </span>
         <button
           type="button"
           onClick={() => onQuickStatus(app)}
-          className="text-primary hover:underline cursor-pointer"
+          className="font-semibold text-primary hover:underline cursor-pointer"
         >
           Move
         </button>
@@ -128,6 +135,42 @@ function DraggableCard({
     </div>
   );
 }
+
+const COLUMN_THEMES: Record<
+  KanbanColumnId,
+  { bar: string; bg: string; badge: string }
+> = {
+  saved: {
+    bar: "from-slate-400 to-slate-500",
+    bg: "bg-slate-500/[0.04]",
+    badge: "bg-slate-500/15 text-slate-700 dark:text-slate-300",
+  },
+  applied: {
+    bar: "from-indigo-500 to-blue-500",
+    bg: "bg-indigo-500/[0.04]",
+    badge: "bg-indigo-500/15 text-indigo-700 dark:text-indigo-300",
+  },
+  screening: {
+    bar: "from-cyan-500 to-amber-500",
+    bg: "bg-cyan-500/[0.04]",
+    badge: "bg-cyan-500/15 text-cyan-700 dark:text-cyan-300",
+  },
+  interview: {
+    bar: "from-violet-500 to-fuchsia-500",
+    bg: "bg-violet-500/[0.04]",
+    badge: "bg-violet-500/15 text-violet-700 dark:text-violet-300",
+  },
+  offered: {
+    bar: "from-emerald-500 to-teal-500",
+    bg: "bg-emerald-500/[0.04]",
+    badge: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300",
+  },
+  closed: {
+    bar: "from-rose-500 to-orange-500",
+    bg: "bg-rose-500/[0.04]",
+    badge: "bg-rose-500/15 text-rose-700 dark:text-rose-300",
+  },
+};
 
 function DroppableColumn({
   id,
@@ -141,23 +184,27 @@ function DroppableColumn({
   children: React.ReactNode;
 }) {
   const { setNodeRef, isOver } = useDroppable({ id });
+  const theme = COLUMN_THEMES[id];
 
   return (
     <div
       ref={setNodeRef}
-      className={`flex min-w-[260px] flex-1 flex-col rounded-xl border border-border bg-muted/40 p-3 transition-colors ${
-        isOver ? "border-primary bg-primary/5" : ""
+      className={`flex min-w-[270px] flex-1 flex-col overflow-hidden rounded-2xl border border-border/80 ${theme.bg} transition-all ${
+        isOver ? "border-primary ring-2 ring-primary/25 bg-primary/5" : ""
       }`}
     >
-      <div className="mb-3 flex items-center justify-between px-1">
-        <h3 className="text-xs font-semibold uppercase tracking-wider text-foreground">
-          {title}
-        </h3>
-        <span className="rounded-full bg-surface px-2 py-0.5 text-[11px] font-semibold text-muted-foreground border border-border">
-          {count}
-        </span>
+      <div className={`h-1.5 w-full bg-gradient-to-r ${theme.bar}`} />
+      <div className="p-3 flex-1 flex flex-col">
+        <div className="mb-3 flex items-center justify-between px-1">
+          <h3 className="text-xs font-bold uppercase tracking-wider text-foreground">
+            {title}
+          </h3>
+          <span className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${theme.badge}`}>
+            {count}
+          </span>
+        </div>
+        <div className="flex-1 space-y-2.5">{children}</div>
       </div>
-      <div className="flex-1 space-y-2.5">{children}</div>
     </div>
   );
 }

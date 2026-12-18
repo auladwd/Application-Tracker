@@ -152,16 +152,16 @@ export function ApplicationsClient({
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <div className="flex items-center rounded-lg border border-border bg-surface p-0.5">
+          <div className="flex items-center rounded-xl border border-border bg-surface p-1 shadow-xs">
             <button
               type="button"
               onClick={() => {
                 setView("table");
                 updateParams({ view: "table" });
               }}
-              className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1 text-xs font-semibold transition-all cursor-pointer ${
                 view === "table"
-                  ? "bg-primary text-white"
+                  ? "bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-xs"
                   : "text-muted-foreground hover:text-foreground"
               }`}
             >
@@ -174,9 +174,9 @@ export function ApplicationsClient({
                 setView("kanban");
                 updateParams({ view: "kanban" });
               }}
-              className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1 text-xs font-semibold transition-all cursor-pointer ${
                 view === "kanban"
-                  ? "bg-primary text-white"
+                  ? "bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-xs"
                   : "text-muted-foreground hover:text-foreground"
               }`}
             >
@@ -211,10 +211,10 @@ export function ApplicationsClient({
               key={qf.key}
               type="button"
               onClick={() => updateParams({ quick: qf.key })}
-              className={`rounded-full border px-3 py-1 text-xs font-medium transition-colors cursor-pointer ${
+              className={`rounded-full border px-3 py-1 text-xs font-semibold transition-all cursor-pointer ${
                 activeQuick === qf.key
-                  ? "border-primary bg-primary/10 text-primary"
-                  : "border-border bg-surface text-muted-foreground hover:text-foreground"
+                  ? "border-transparent bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-xs shadow-indigo-500/25"
+                  : "border-border bg-surface text-muted-foreground hover:border-primary/40 hover:text-foreground"
               }`}
             >
               {qf.label}

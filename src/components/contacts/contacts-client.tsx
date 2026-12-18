@@ -166,19 +166,34 @@ export function ContactsClient({ contacts }: { contacts: ContactDTO[] }) {
           }
         />
       ) : (
-        <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((c) => (
-            <Card key={c._id}>
+        <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2 lg:grid-cols-3">
+          {filtered.map((c, idx) => {
+            const gradients = [
+              "from-indigo-500 to-violet-500",
+              "from-fuchsia-500 to-pink-500",
+              "from-sky-500 to-cyan-500",
+              "from-emerald-500 to-teal-500",
+              "from-amber-500 to-orange-500",
+            ];
+            const grad = gradients[idx % gradients.length];
+            return (
+            <Card key={c._id} className="overflow-hidden hover:-translate-y-0.5 hover:shadow-md">
+              <div className={`h-1 w-full bg-gradient-to-r ${grad}`} />
               <CardContent className="p-4 space-y-2.5">
                 <div className="flex items-start justify-between gap-2">
-                  <div className="min-w-0">
-                    <p className="text-sm font-semibold truncate">
-                      {c.fullName}
-                    </p>
-                    <p className="text-xs text-muted-foreground truncate">
-                      {c.designation ? `${c.designation} · ` : ""}
-                      {c.company}
-                    </p>
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ${grad} text-xs font-bold text-white shadow-xs`}>
+                      {c.fullName.slice(0, 2).toUpperCase()}
+                    </div>
+                    <div className="min-w-0">
+                      <p className="text-sm font-semibold truncate">
+                        {c.fullName}
+                      </p>
+                      <p className="text-xs text-muted-foreground truncate">
+                        {c.designation ? `${c.designation} · ` : ""}
+                        {c.company}
+                      </p>
+                    </div>
                   </div>
                   <div className="flex gap-1">
                     <Button
@@ -251,7 +266,8 @@ export function ContactsClient({ contacts }: { contacts: ContactDTO[] }) {
                 </div>
               </CardContent>
             </Card>
-          ))}
+            );
+          })}
         </div>
       )}
 

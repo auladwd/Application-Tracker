@@ -174,7 +174,9 @@ export function DashboardClient({
           : `${delta30d} vs previous 30d`,
       icon: Send,
       href: "/applications",
-      color: "text-primary bg-primary/10",
+      color: "bg-gradient-to-br from-indigo-500 to-violet-600 text-white shadow-sm shadow-indigo-500/25",
+      borderHover: "hover:border-indigo-400/60 hover:shadow-indigo-500/10",
+      topBar: "from-indigo-500 to-violet-500",
     },
     {
       title: "Active Applications",
@@ -182,7 +184,9 @@ export function DashboardClient({
       sub: "In progress",
       icon: Briefcase,
       href: "/applications?quick=active",
-      color: "text-info bg-info/10",
+      color: "bg-gradient-to-br from-sky-500 to-blue-600 text-white shadow-sm shadow-sky-500/25",
+      borderHover: "hover:border-sky-400/60 hover:shadow-sky-500/10",
+      topBar: "from-sky-500 to-blue-500",
     },
     {
       title: "Interviews Scheduled",
@@ -190,7 +194,9 @@ export function DashboardClient({
       sub: "Upcoming sessions",
       icon: UserCheck,
       href: "/interviews",
-      color: "text-accent bg-accent/10",
+      color: "bg-gradient-to-br from-violet-500 to-fuchsia-600 text-white shadow-sm shadow-violet-500/25",
+      borderHover: "hover:border-violet-400/60 hover:shadow-violet-500/10",
+      topBar: "from-violet-500 to-fuchsia-500",
     },
     {
       title: "Job Offers",
@@ -198,7 +204,9 @@ export function DashboardClient({
       sub: "Offered / Accepted",
       icon: Gift,
       href: "/applications?quick=offers",
-      color: "text-success bg-success/10",
+      color: "bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-sm shadow-emerald-500/25",
+      borderHover: "hover:border-emerald-400/60 hover:shadow-emerald-500/10",
+      topBar: "from-emerald-500 to-teal-500",
     },
     {
       title: "Pending Follow-ups",
@@ -206,7 +214,9 @@ export function DashboardClient({
       sub: `${data.tasks.overdueFollowUps.length} overdue`,
       icon: CalendarClock,
       href: "/follow-ups",
-      color: "text-warning bg-warning/10",
+      color: "bg-gradient-to-br from-amber-500 to-orange-600 text-white shadow-sm shadow-amber-500/25",
+      borderHover: "hover:border-amber-400/60 hover:shadow-amber-500/10",
+      topBar: "from-amber-500 to-orange-500",
     },
     {
       title: "Rejected",
@@ -214,7 +224,9 @@ export function DashboardClient({
       sub: "Closed applications",
       icon: XCircle,
       href: "/applications?status=Rejected",
-      color: "text-danger bg-danger/10",
+      color: "bg-gradient-to-br from-rose-500 to-red-600 text-white shadow-sm shadow-rose-500/25",
+      borderHover: "hover:border-rose-400/60 hover:shadow-rose-500/10",
+      topBar: "from-rose-500 to-red-500",
     },
   ];
 
@@ -237,50 +249,66 @@ export function DashboardClient({
   return (
     <div className="space-y-6">
       {/* Welcome Banner */}
-      <div className="flex flex-col gap-4 rounded-2xl border border-border bg-surface p-5 sm:flex-row sm:items-center sm:justify-between">
-        <div className="space-y-1">
-          <p className="text-xs font-medium text-muted-foreground">
-            {formatDateInTz(new Date(), timezone, "EEEE, dd MMM yyyy")}
-          </p>
-          <h2 className="text-2xl font-semibold tracking-tight text-foreground">
-            {greeting}, {firstName}
-          </h2>
-          <p className="text-sm text-muted-foreground">
-            You have{" "}
-            <span className="font-medium text-foreground">
-              {todayFollowUpCount} follow-up{todayFollowUpCount === 1 ? "" : "s"}
-            </span>{" "}
-            requiring attention and{" "}
-            <span className="font-medium text-foreground">
-              {todayInterviewCount} interview{todayInterviewCount === 1 ? "" : "s"}
-            </span>{" "}
-            scheduled today.
-          </p>
-        </div>
+      <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 p-6 text-white shadow-lg shadow-indigo-500/20">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-12 -top-12 h-48 w-48 rounded-full bg-white/15 blur-2xl"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-16 left-1/3 h-40 w-40 rounded-full bg-cyan-300/20 blur-2xl"
+        />
+        <div className="relative z-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="space-y-1.5">
+            <span className="inline-flex items-center rounded-full bg-white/15 px-3 py-0.5 text-[11px] font-medium text-white/95 backdrop-blur-xs">
+              {formatDateInTz(new Date(), timezone, "EEEE, dd MMM yyyy")}
+            </span>
+            <h2 className="text-2xl font-bold tracking-tight sm:text-[26px]">
+              {greeting}, {firstName} ✨
+            </h2>
+            <p className="text-sm text-indigo-100">
+              You have{" "}
+              <span className="font-semibold text-white">
+                {todayFollowUpCount} follow-up{todayFollowUpCount === 1 ? "" : "s"}
+              </span>{" "}
+              requiring attention and{" "}
+              <span className="font-semibold text-white">
+                {todayInterviewCount} interview{todayInterviewCount === 1 ? "" : "s"}
+              </span>{" "}
+              scheduled today.
+            </p>
+          </div>
 
-        <Button onClick={() => setAddOpen(true)} className="shrink-0">
-          <Plus className="h-4 w-4" />
-          Add Application
-        </Button>
+          <Button
+            onClick={() => setAddOpen(true)}
+            className="shrink-0 bg-white text-indigo-700 hover:bg-indigo-50 shadow-md shadow-black/10"
+          >
+            <Plus className="h-4 w-4" />
+            Add Application
+          </Button>
+        </div>
       </div>
 
       {/* Summary Cards */}
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+      <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 lg:grid-cols-6">
         {summaryCards.map((card) => (
           <Link key={card.title} href={card.href} className="group block">
-            <Card className="h-full transition-colors hover:border-primary/50">
+            <Card
+              className={`relative h-full overflow-hidden transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md ${card.borderHover}`}
+            >
+              <div className={`h-1 w-full bg-gradient-to-r ${card.topBar}`} />
               <CardContent className="p-4">
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between gap-2">
                   <span className="text-xs font-medium text-muted-foreground">
                     {card.title}
                   </span>
                   <div
-                    className={`flex h-7 w-7 items-center justify-center rounded-lg ${card.color}`}
+                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl transition-transform duration-200 group-hover:scale-110 ${card.color}`}
                   >
-                    <card.icon className="h-3.5 w-3.5" />
+                    <card.icon className="h-4 w-4" />
                   </div>
                 </div>
-                <p className="mt-2 text-2xl font-semibold tracking-tight">
+                <p className="mt-2.5 text-2xl font-bold tracking-tight tabular-nums">
                   {card.value}
                 </p>
                 <p className="mt-0.5 text-[11px] text-muted-foreground truncate">
@@ -293,14 +321,14 @@ export function DashboardClient({
       </div>
 
       {/* Daily Application Goal */}
-      <Card>
+      <Card className="border-indigo-500/20 bg-gradient-to-r from-indigo-500/[0.04] via-violet-500/[0.04] to-fuchsia-500/[0.04]">
         <CardContent className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10 text-primary shrink-0">
-              <Target className="h-4 w-4" />
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-fuchsia-500 text-white shadow-sm shadow-indigo-500/25 shrink-0">
+              <Target className="h-5 w-5" />
             </div>
             <div>
-              <p className="text-sm font-medium">
+              <p className="text-sm font-semibold">
                 Daily Application Goal ({data.summary.todaySubmittedCount} /{" "}
                 {dailyGoal})
               </p>
@@ -311,14 +339,20 @@ export function DashboardClient({
               </p>
             </div>
           </div>
-          <div className="flex items-center gap-3 sm:w-64">
-            <div className="h-2 flex-1 overflow-hidden rounded-full bg-muted">
+          <div className="flex items-center gap-3 sm:w-72">
+            <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-muted">
               <div
-                className="h-full rounded-full bg-primary transition-all"
+                className={`h-full rounded-full transition-all duration-500 ${
+                  goalPct >= 100
+                    ? "bg-gradient-to-r from-emerald-500 to-teal-500"
+                    : "bg-gradient-to-r from-indigo-500 via-violet-500 to-fuchsia-500"
+                }`}
                 style={{ width: `${goalPct}%` }}
               />
             </div>
-            <span className="text-xs font-semibold tabular-nums">{goalPct}%</span>
+            <span className="text-xs font-bold tabular-nums text-primary">
+              {goalPct}%
+            </span>
           </div>
         </CardContent>
       </Card>
@@ -653,7 +687,7 @@ export function DashboardClient({
                   className="flex items-center justify-between gap-3 py-3 hover:bg-surface-elevated/60 rounded-lg px-2 -mx-2 transition-colors"
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-xs font-semibold text-primary">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500/15 via-violet-500/15 to-fuchsia-500/15 text-xs font-bold text-indigo-600 dark:text-indigo-300 ring-1 ring-indigo-500/20">
                       {getInitials(app.companyName)}
                     </div>
                     <div className="min-w-0">

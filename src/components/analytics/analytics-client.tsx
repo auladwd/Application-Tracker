@@ -119,21 +119,23 @@ export function AnalyticsClient({ range, userSkills, data }: AnalyticsProps) {
   }
 
   const metricCards = [
-    { label: "Submitted", value: data.metrics.totalSubmitted },
-    { label: "Active", value: data.metrics.activeApplications },
-    { label: "Saved", value: data.metrics.savedCount },
-    { label: "Responses", value: data.metrics.responsesReceived },
-    { label: "Interviews", value: data.metrics.interviewInvitations },
-    { label: "Offers", value: data.metrics.jobOffers },
-    { label: "Response Rate", value: `${data.metrics.responseRate}%` },
-    { label: "Interview Rate", value: `${data.metrics.interviewRate}%` },
-    { label: "Offer Rate", value: `${data.metrics.offerRate}%` },
-    { label: "Avg Response", value: `${data.metrics.avgResponseDays}d` },
+    { label: "Submitted", value: data.metrics.totalSubmitted, accent: "from-indigo-500 to-violet-500", text: "text-indigo-600 dark:text-indigo-400" },
+    { label: "Active", value: data.metrics.activeApplications, accent: "from-sky-500 to-blue-500", text: "text-sky-600 dark:text-sky-400" },
+    { label: "Saved", value: data.metrics.savedCount, accent: "from-slate-500 to-zinc-500", text: "text-foreground" },
+    { label: "Responses", value: data.metrics.responsesReceived, accent: "from-cyan-500 to-teal-500", text: "text-cyan-600 dark:text-cyan-400" },
+    { label: "Interviews", value: data.metrics.interviewInvitations, accent: "from-violet-500 to-fuchsia-500", text: "text-violet-600 dark:text-violet-400" },
+    { label: "Offers", value: data.metrics.jobOffers, accent: "from-emerald-500 to-teal-500", text: "text-emerald-600 dark:text-emerald-400" },
+    { label: "Response Rate", value: `${data.metrics.responseRate}%`, accent: "from-blue-500 to-indigo-500", text: "text-blue-600 dark:text-blue-400" },
+    { label: "Interview Rate", value: `${data.metrics.interviewRate}%`, accent: "from-purple-500 to-pink-500", text: "text-purple-600 dark:text-purple-400" },
+    { label: "Offer Rate", value: `${data.metrics.offerRate}%`, accent: "from-emerald-500 to-green-500", text: "text-emerald-600 dark:text-emerald-400" },
+    { label: "Avg Response", value: `${data.metrics.avgResponseDays}d`, accent: "from-amber-500 to-orange-500", text: "text-amber-600 dark:text-amber-400" },
     {
       label: "Follow-up Rate",
       value: `${data.metrics.followUpCompletionRate}%`,
+      accent: "from-teal-500 to-cyan-500",
+      text: "text-teal-600 dark:text-teal-400",
     },
-    { label: "Rejections", value: data.metrics.rejections },
+    { label: "Rejections", value: data.metrics.rejections, accent: "from-rose-500 to-red-500", text: "text-rose-600 dark:text-rose-400" },
   ];
 
   const missingSkills = data.skillsAnalysis.filter((s) => !s.inUserProfile);
@@ -200,12 +202,13 @@ export function AnalyticsClient({ range, userSkills, data }: AnalyticsProps) {
       {/* KPI Grid */}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-6">
         {metricCards.map((m) => (
-          <Card key={m.label}>
+          <Card key={m.label} className="overflow-hidden hover:-translate-y-0.5 hover:shadow-md">
+            <div className={`h-1 w-full bg-gradient-to-r ${m.accent}`} />
             <CardContent className="p-3.5">
               <p className="text-[11px] font-medium text-muted-foreground">
                 {m.label}
               </p>
-              <p className="mt-1 text-xl font-semibold tracking-tight">
+              <p className={`mt-1 text-xl font-bold tracking-tight tabular-nums ${m.text}`}>
                 {m.value}
               </p>
             </CardContent>
@@ -293,7 +296,12 @@ export function AnalyticsClient({ range, userSkills, data }: AnalyticsProps) {
                         fontSize: "12px",
                       }}
                     />
-                    <Bar dataKey="count" fill="#7C3AED" radius={[0, 6, 6, 0]} />
+                    <Bar dataKey="count" radius={[0, 6, 6, 0]}>
+                      {data.funnel.map((_, idx) => {
+                        const colors = ["#6366f1", "#0ea5e9", "#8b5cf6", "#ec4899", "#10b981"];
+                        return <Cell key={idx} fill={colors[idx % colors.length]} />;
+                      })}
+                    </Bar>
                   </BarChart>
                 </ResponsiveContainer>
               </CardContent>
